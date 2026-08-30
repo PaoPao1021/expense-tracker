@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --shadow-glass-hover: 0 12px 48px 0 rgba(0, 0, 0, 0.5);
+  --shadow-glass-light: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #ffffff;
+    background-color: #08080f;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  /* 页面衬底：近黑夜色 + 局部极光辉光（色彩只做点缀，不再满屏饱和渐变） */
+  .glass-bg {
+    background:
+      radial-gradient(ellipse 75% 45% at 88% -5%, rgba(124, 58, 237, 0.32), transparent 62%),
+      radial-gradient(ellipse 55% 40% at -10% 105%, rgba(37, 99, 235, 0.17), transparent 65%),
+      radial-gradient(ellipse 45% 32% at 108% 72%, rgba(219, 39, 119, 0.1), transparent 60%),
+      linear-gradient(180deg, #0d0d18 0%, #08080f 100%);
+  }
+
+  /* 极光光斑：大半径柔光，极缓漂移 */
+  .aurora {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    will-change: transform;
+    animation: aurora-drift 42s ease-in-out infinite;
+  }
+
+  /* 背景模糊强度（Safari 需 -webkit- 前缀） */
+  .glass-blur-md {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .glass-blur-lg {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+  .glass-blur-xl {
+    -webkit-backdrop-filter: blur(40px);
+    backdrop-filter: blur(40px);
+  }
+
+  /* 标准玻璃卡片：深色玻璃 + 渐变描边（顶部受光）+ 顶部内高光 */
+  .glass-card {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)) padding-box,
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.02)) border-box;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow:
+      0 8px 32px 0 rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  /* 次要玻璃面板（更浅一层） */
+  .glass-subtle {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+  }
+
+  /* 强调玻璃（浮层/弹窗） */
+  .glass-strong {
+    background: rgba(13, 13, 24, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(40px);
+    backdrop-filter: blur(40px);
+    box-shadow:
+      0 12px 48px 0 rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* 玻璃导航栏 */
+  .glass-nav {
+    background: rgba(8, 8, 15, 0.55);
+    -webkit-backdrop-filter: blur(40px);
+    backdrop-filter: blur(40px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  /* 玻璃输入框 */
+  .glass-input {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #ffffff;
+    transition: all 0.2s ease;
+  }
+  .glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+  .glass-input:focus {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(147, 197, 253, 0.45);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+  }
+
+  /* 玻璃按钮 */
+  .glass-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
+  }
+  .glass-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .glass-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* 玻璃胶囊标签 */
+  .glass-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s ease;
+  }
+  .glass-chip:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .glass-chip:active {
+    transform: scale(0.98);
+  }
+  .glass-chip-active {
+    background: rgba(147, 197, 253, 0.14);
+    border-color: rgba(147, 197, 253, 0.45);
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.15);
+  }
+
+  /* 数字键盘按键：小元素不加模糊，保证性能 */
+  .glass-key {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .glass-key:active {
+    background: rgba(255, 255, 255, 0.14);
+    transform: scale(0.97);
+  }
+
+  /* 键盘主操作键：霓虹渐变 CTA */
+  .glass-key-cta {
+    background: linear-gradient(135deg, #4f7df9 0%, #8b5cf6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow:
+      0 8px 24px 0 rgba(79, 125, 249, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: all 0.2s ease;
+  }
+  .glass-key-cta:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 12px 0 rgba(79, 125, 249, 0.3);
+  }
+
+  /* 霓虹渐变 CTA 按钮 */
+  .glass-cta {
+    background: linear-gradient(135deg, #4f7df9 0%, #8b5cf6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow:
+      0 8px 32px 0 rgba(79, 125, 249, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: all 0.2s ease;
+  }
+  .glass-cta:hover {
+    box-shadow: 0 12px 48px 0 rgba(79, 125, 249, 0.45);
+    filter: brightness(1.06);
+  }
+  .glass-cta:active {
+    transform: scale(0.98);
+  }
+
+  /* 危险操作按钮 */
+  .glass-danger {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(252, 165, 165, 0.25);
+    border-radius: 12px;
+    color: #fecaca;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .glass-danger:hover {
+    background: rgba(248, 113, 113, 0.18);
+  }
+  .glass-danger:active {
+    transform: scale(0.98);
+  }
+
+  /* 玻璃进度条轨道 */
+  .glass-progress {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  /* 卡片角落的超大低透明度水印图形（参考风格的装饰细节） */
+  .glass-watermark {
+    position: absolute;
+    right: -12px;
+    top: -18px;
+    font-size: 110px;
+    line-height: 1;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-60px, 40px) scale(1.08);
+  }
+  66% {
+    transform: translate(40px, -30px) scale(0.94);
+  }
+}
